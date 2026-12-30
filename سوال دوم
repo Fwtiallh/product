@@ -1,0 +1,17 @@
+try:
+    with open("shopping.txt", "w", encoding="utf-8") as file:
+        items = ["شیر\n", "نان\n", "تخم مرغ\n", "پنیر\n", "برنج\n"]
+        file.writelines(items)
+
+    with open("shopping.txt", "r", encoding="utf-8") as file:
+        content = file.read()
+        print("لیست خرید:")
+        print(content)
+
+        if "شیر" in content:
+            print("شیر در لیست خرید وجود دارد")
+        else:
+            print("شیر در لیست خرید وجود ندارد")
+
+except OSError:
+    print("خطا در کار با فایل")
